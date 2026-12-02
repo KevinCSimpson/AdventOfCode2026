@@ -1,0 +1,11 @@
+target/
+.metals/
+.bloop/
+.bsp/
+.idea/
+*.iml
+.DS_Store
+.vscode/
+
+# Advent of Code input files
+/src/main/resources/**/input.txt
