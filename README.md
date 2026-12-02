@@ -73,13 +73,13 @@ sbt "testOnly aoc.y2026.day01.Day01Suite"
 
 ## Adding a day
 
-For Day 2, create:
+For Day NN, create the following, replacing NN with the actual number:
 
 ```text
-src/main/scala/aoc/y2026/day02/Day02.scala
-src/test/scala/aoc/y2026/day02/Day02Suite.scala
-src/main/resources/2026/day02/input.txt
-src/test/resources/2026/day02/example.txt
+src/main/scala/aoc/y2026/dayNN/DayNN.scala
+src/test/scala/aoc/y2026/dayNN/DayNNSuite.scala
+src/main/resources/2026/dayNN/input.txt
+src/test/resources/2026/dayNN/example.txt
 ```
 
 Then add the day to `aoc.Solutions` in `src/main/scala/aoc/Solution.scala`.
@@ -87,9 +87,9 @@ Then add the day to `aoc.Solutions` in `src/main/scala/aoc/Solution.scala`.
 A day should expose the two puzzle parts through one object:
 
 ```scala
-package aoc.y2026.day02
+package aoc.y2026.dayNN
 
-object Day02:
+object DayNN:
   def part1(input: String): String = ???
   def part2(input: String): String = ???
 ```
