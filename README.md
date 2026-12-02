@@ -12,24 +12,24 @@ src/
         Main.scala
         Solution.scala
         Input.scala
-        common/                 # Algorithms/data structures shared broadly
+        common/                 # Algorithms and structures shared broadly
         y2026/
           day01/                # Everything specific to Day 1
             Day01.scala
     resources/
       2026/
         day01/
-          input.txt             # Your real puzzle input
+          input.txt             # Personalized puzzle input for Day 1
   test/
     scala/
       aoc/
         y2026/
           day01/
-            Day01Suite.scala
+            Day01Suite.scala    # Unit tests that run the examples provided by the puzzle for Day 1
     resources/
       2026/
         day01/
-          example.txt
+          example.txt           # Sample input(s) for Day 1
 ```
 
 The `dayNN` package is intentionally a namespace boundary: code needed by both
@@ -94,13 +94,10 @@ object DayNN:
   def part2(input: String): String = ???
 ```
 
-Keep parsing and algorithms private to the day unless they are genuinely useful
-across multiple days.
+Keep puzzle specific parsing and algorithms private to the day, and consider moving anything that's useful across most days in to `aoc.common`.
 
 ## Input files
 
 Puzzle inputs are kept under `src/main/resources/2026/dayNN/input.txt`.
 They are loaded by day number, so the CLI does not need to know anything about
 the filesystem layout.
-
-The example used by tests is deliberately separate from the real input.
