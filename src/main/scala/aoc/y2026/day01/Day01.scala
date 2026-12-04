@@ -5,14 +5,10 @@ import aoc.common.Parsing.nonEmptyLines
 
 object Day01 extends DaySolution:
   override def part1(input: String): String =
-    val warehouse = parse(input)
-    val inv = warehouse.inventory
-    inv.lineItems.toSeq.sortBy(_.count)(using Ordering.Int.reverse).take(3).map(_.id).product.toString
+    parse(input).top(3, Rarity.Most).map(_.id).product.toString
 
   override def part2(input: String): String =
-    val warehouse = parse(input)
-    val inv = warehouse.inventory
-    inv.lineItems.toSeq.sortBy(_.count).take(3).map(_.id).product.toString
+    parse(input).top(3, Rarity.Least).map(_.id).product.toString
 
-  private def parse(input: String): Warehouse =
-    Warehouse(nonEmptyLines(input).map(s => Box(s.trim.toInt)))
+  private def parse(input: String): Inventory =
+    Inventory(nonEmptyLines(input).map(s => Box(s.trim.toInt)))
