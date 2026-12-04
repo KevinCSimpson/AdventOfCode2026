@@ -1,12 +1,20 @@
 package aoc.y2026.day01
 
-object Inventory
+enum Rarity:
+  case Most, Least
 
-final case class Inventory(items: Seq[Box]):
+final case class InventoryLineItem(id: Int, count: Int)
+
+final case class Box(id: Int)
+
+object Inventory:
   given byCountDesc: Ordering[InventoryLineItem] =
     Ordering.by(l => (-l.count, l.id))
   given byCountAsc: Ordering[InventoryLineItem] =
     Ordering.by(l => (l.count, l.id))
+
+final case class Inventory(items: Seq[Box]):
+  import Inventory.given
 
   def lineItems: Seq[InventoryLineItem] =
     items
