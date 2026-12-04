@@ -17,7 +17,7 @@ object Main:
           if part == 1 then solution.part1(input)
           else solution.part2(input)
 
-        println(answer)
+        println(answer.toString())
 
       case _ =>
         usage("Expected exactly two arguments: <day> <puzzle>.")

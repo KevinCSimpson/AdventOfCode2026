@@ -1,8 +1,8 @@
 package aoc
 
 trait DaySolution:
-  def part1(input: String): String
-  def part2(input: String): String
+  def part1(input: String): String | Int
+  def part2(input: String): String | Int
 
 object Solutions:
   private val days: Map[Int, DaySolution] = Map(
