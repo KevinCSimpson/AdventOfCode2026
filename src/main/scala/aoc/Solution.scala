@@ -6,7 +6,8 @@ trait DaySolution:
 
 object Solutions:
   private val days: Map[Int, DaySolution] = Map(
-    1 -> y2026.day01.Day01
+    1 -> y2026.day01.Day01,
+    2 -> y2026.day02.Day02
   )
 
   def forDay(day: Int): DaySolution =
